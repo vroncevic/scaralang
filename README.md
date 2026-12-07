@@ -19,7 +19,6 @@ other information that should be provided before the modules are installed.
 - [🚀 Installation](#-installation)
     - [Install using pip](#install-using-pip)
     - [Install using build](#install-using-build)
-    - [Install using py setup](#install-using-py-setup)
     - [Install using docker](#install-using-docker)
 - [📦 Dependencies](#-dependencies)
 - [📁 Tool structure](#-tool-structure)
@@ -63,7 +62,6 @@ Used next development environment
 Currently there are three ways to install package
 * Install process based on using pip mechanism
 * Install process based on build mechanism
-* Install process based on setup.py mechanism
 * Install process based on docker mechanism
 
 ##### Install using pip
@@ -89,30 +87,13 @@ cd scaralang-x.y.z/
 # python3
 wget https://bootstrap.pypa.io/get-pip.py
 python3 get-pip.py 
-python3 -m pip install --upgrade setuptools
-python3 -m pip install --upgrade pip
-python3 -m pip install --upgrade build
+python3 -m pip install --upgrade pip setuptools packaging build
 pip3 install -r requirements.txt
 python3 -m build --no-isolation --wheel
 pip3 install ./dist/scaralang-*-py3-none-any.whl
 rm -f get-pip.py
 chmod 755 /usr/local/lib/python3.10/dist-packages/usr/local/bin/scarac.py
 ln -s /usr/local/lib/python3.10/dist-packages/usr/local/bin/scarac.py /usr/local/bin/scarac
-```
-
-##### Install using py setup
-
-Navigate to **[release page](https://github.com/vroncevic/scaralang/releases)** download and extract release archive.
-
-To install **scaralang** locate and run setup.py with arguments
-
-```bash
-tar xvzf scaralang-x.y.z.tar.gz
-cd scaralang-x.y.z
-# python3
-pip3 install -r requirements.txt
-python3 setup.py install_lib
-python3 setup.py install_egg_info
 ```
 
 ##### Install using docker
@@ -2612,7 +2593,7 @@ except ScaraError as exc:
 | `scaralang/core/service/transformation/itransformer.py` | 17 | 0 | 100%|
 | `scaralang/core/service/transformation/provides.py` | 14 | 0 | 100%|
 | `scaralang/core/service/transformation/transformer.py` | 40 | 0 | 100%|
-| `scaralang/engine.py` | 60 | 0 | 100%|
+| `scaralang/engine.py` | 61 | 0 | 100%|
 | `scaralang/infrastructure/__init__.py` | 9 | 0 | 100%|
 | `scaralang/infrastructure/cli/__init__.py` | 9 | 0 | 100%|
 | `scaralang/infrastructure/cli/engine.py` | 43 | 0 | 100%|
@@ -2652,14 +2633,14 @@ except ScaraError as exc:
 | `scaralang/infrastructure/cli/repl/transmission/repl_frame_transmitter_factory.py` | 22 | 0 | 100%|
 | `scaralang/infrastructure/cli/setup/__init__.py` | 9 | 0 | 100%|
 | `scaralang/infrastructure/cli/setup/bundle.py` | 20 | 0 | 100%|
-| `scaralang/infrastructure/cli/setup/dep_validator.py` | 37 | 0 | 100%|
+| `scaralang/infrastructure/cli/setup/dep_validator.py` | 38 | 0 | 100%|
 | `scaralang/infrastructure/cli/setup/dependencies.py` | 16 | 0 | 100%|
 | `scaralang/infrastructure/cli/setup/factory.py` | 26 | 0 | 100%|
 | `scaralang/infrastructure/cli/setup/keys.py` | 23 | 0 | 100%|
-| `scaralang/infrastructure/cli/setup/opt_validator.py` | 35 | 0 | 100%|
+| `scaralang/infrastructure/cli/setup/opt_validator.py` | 36 | 0 | 100%|
 | `scaralang/infrastructure/cli/setup/options.py` | 13 | 0 | 100%|
 | `scaralang/infrastructure/cli/setup/registry.py` | 29 | 0 | 100%|
-| `scaralang/infrastructure/cli/setup/validator.py` | 38 | 0 | 100%|
+| `scaralang/infrastructure/cli/setup/validator.py` | 39 | 0 | 100%|
 | `scaralang/infrastructure/command/__init__.py` | 9 | 0 | 100%|
 | `scaralang/infrastructure/command/bundle.py` | 16 | 0 | 100%|
 | `scaralang/infrastructure/command/compile/__init__.py` | 9 | 0 | 100%|
@@ -2879,15 +2860,15 @@ except ScaraError as exc:
 | `scaralang/infrastructure/trajectory/validation/factory.py` | 21 | 0 | 100%|
 | `scaralang/setup/__init__.py` | 9 | 0 | 100%|
 | `scaralang/setup/bundle.py` | 19 | 0 | 100%|
-| `scaralang/setup/dep_validator.py` | 36 | 0 | 100%|
+| `scaralang/setup/dep_validator.py` | 37 | 0 | 100%|
 | `scaralang/setup/dependencies.py` | 15 | 0 | 100%|
 | `scaralang/setup/factory.py` | 38 | 0 | 100%|
 | `scaralang/setup/keys.py` | 24 | 0 | 100%|
-| `scaralang/setup/opt_validator.py` | 34 | 0 | 100%|
+| `scaralang/setup/opt_validator.py` | 35 | 0 | 100%|
 | `scaralang/setup/options.py` | 13 | 0 | 100%|
 | `scaralang/setup/registry.py` | 28 | 0 | 100%|
-| `scaralang/setup/validator.py` | 38 | 0 | 100%|
-| **Total** | 20508 | 0 | 100% |
+| `scaralang/setup/validator.py` | 39 | 0 | 100%|
+| **Total** | 20515 | 0 | 100% |
 
 </details>
 
@@ -2996,7 +2977,7 @@ More documentation and info at
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0) [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 
-Copyright (C) 2026 by [vroncevic.github.io/scaralang](https://vroncevic.github.io/scaralang)
+Copyright (C) 2026 - 2027 by [vroncevic.github.io/scaralang](https://vroncevic.github.io/scaralang)
 
 **scaralang** is free software; you can redistribute it and/or modify
 it under the same terms as Python itself, either Python version 3.x or,

@@ -4,7 +4,7 @@
 Module
     formatter_test.py
 Copyright
-    Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     scaralang is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -30,10 +30,10 @@ from scaralang.infrastructure.command.compile.inspection.payload.joint.formatter
 from scaralang.infrastructure.command.compile.inspection.payload.joint.iformatter import IJointStepsPayloadFormatter
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2026, https://vroncevic.github.io/scaralang'
+__copyright__ = '(C) 2027, https://vroncevic.github.io/scaralang'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/scaralang/blob/dev/LICENSE'
-__version__ = '1.1.1'
+__version__ = '1.1.2'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'
@@ -55,7 +55,7 @@ class TestJointStepsPayloadFormatter(TestCase):
         formatter: JointStepsPayloadFormatter = JointStepsPayloadFormatter(
             hex_formatter=HexStreamFormatter()
         )
-        self.assertEqual(formatter.get_version(), '1.1.1')
+        self.assertEqual(formatter.get_version(), '1.1.2')
 
     def test_format_joint_steps(self) -> None:
         '''Verifies formatting of joint steps coordinates and duration.'''

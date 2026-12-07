@@ -4,11 +4,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>scaralang.core.model.dsl.ast.instruction_param &#8212; scaralang https://github.com/vroncevic/scaralang/releases documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../../../../../_static/pygments.css?v=fa44fd50" />
+    <title>scaralang.core.model.dsl.ast.instruction_param &#8212; scaralang 1.1.2 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/classic.css?v=514cf933" />
     
-    <script src="../../../../../../_static/documentation_options.js?v=d8dba6ca"></script>
+    <script src="../../../../../../_static/documentation_options.js?v=6f037312"></script>
     <script src="../../../../../../_static/doctools.js?v=888ff710"></script>
     <script src="../../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     
@@ -24,7 +24,7 @@
         <li class="right" >
           <a href="../../../../../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../../../../../index.html">scaralang https://github.com/vroncevic/scaralang/releases documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../../../../../../index.html">scaralang 1.1.2 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../../../../index.html" accesskey="U">Module code</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">scaralang.core.model.dsl.ast.instruction_param</a></li> 
       </ul>
@@ -38,11 +38,11 @@
   <h1>Source code for scaralang.core.model.dsl.ast.instruction_param</h1><div class="highlight"><pre>
 <span></span><span class="c1"># -*- coding: UTF-8 -*-</span>
 
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 <span class="sd">Module</span>
 <span class="sd">    instruction_param.py</span>
 <span class="sd">Copyright</span>
-<span class="sd">    Copyright (C) 2026 Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;</span>
+<span class="sd">    Copyright (C) 2027 Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;</span>
 <span class="sd">    scaralang is free software: you can redistribute it and/or modify it</span>
 <span class="sd">    under the terms of the GNU General Public License as published by the</span>
 <span class="sd">    Free Software Foundation, either version 3 of the License, or</span>
@@ -55,27 +55,27 @@
 <span class="sd">    with this program. If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
 <span class="sd">Info</span>
 <span class="sd">    Defines ScaraInstructionParam enumeration representing standardized AST parameter keys.</span>
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 
-<span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">annotations</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span> <span class="nn">enum</span> <span class="kn">import</span> <span class="n">StrEnum</span><span class="p">,</span> <span class="n">unique</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">StrEnum</span><span class="p">,</span> <span class="n">unique</span>
 
-<span class="n">__author__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2026, https://vroncevic.github.io/scaralang&#39;</span>
-<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Vladimir Roncevic&#39;</span><span class="p">,</span> <span class="s1">&#39;Python Software Foundation&#39;</span><span class="p">]</span>
-<span class="n">__license__</span> <span class="o">=</span> <span class="s1">&#39;https://github.com/vroncevic/scaralang/blob/dev/LICENSE&#39;</span>
-<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;1.1.1&#39;</span>
-<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__email__</span> <span class="o">=</span> <span class="s1">&#39;elektron.ronca@gmail.com&#39;</span>
-<span class="n">__status__</span> <span class="o">=</span> <span class="s1">&#39;Updated&#39;</span>
+<span class="n">__author__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">'(C) 2027, https://vroncevic.github.io/scaralang'</span>
+<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Vladimir Roncevic'</span><span class="p">,</span> <span class="s1">'Python Software Foundation'</span><span class="p">]</span>
+<span class="n">__license__</span> <span class="o">=</span> <span class="s1">'https://github.com/vroncevic/scaralang/blob/dev/LICENSE'</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s1">'1.1.2'</span>
+<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__email__</span> <span class="o">=</span> <span class="s1">'elektron.ronca@gmail.com'</span>
+<span class="n">__status__</span> <span class="o">=</span> <span class="s1">'Updated'</span>
 
 
 <div class="viewcode-block" id="ScaraInstructionParam">
 <a class="viewcode-back" href="../../../../../../scaralang.core.model.dsl.ast.instruction_param.html#scaralang.core.model.dsl.ast.instruction_param.ScaraInstructionParam">[docs]</a>
 <span class="nd">@unique</span>
-<span class="k">class</span> <span class="nc">ScaraInstructionParam</span><span class="p">(</span><span class="n">StrEnum</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ScaraInstructionParam</span><span class="p">(</span><span class="n">StrEnum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
 <span class="sd">        Enumeration of standardized parameter keys used in ScaraInstruction parameter dictionaries.</span>
 
 <span class="sd">        It defines:</span>
@@ -123,59 +123,59 @@
 <span class="sd">                | Y_MIN - Minimum Y bound for rectangular keep-out zone.</span>
 <span class="sd">                | Y_MAX - Maximum Y bound for rectangular keep-out zone.</span>
 <span class="sd">                | SHAPE - Shape descriptor for keep-out obstacle zone.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
+<span class="sd">    '''</span>
 
-    <span class="n">X</span> <span class="o">=</span> <span class="s1">&#39;X&#39;</span>
-    <span class="n">Y</span> <span class="o">=</span> <span class="s1">&#39;Y&#39;</span>
-    <span class="n">Z</span> <span class="o">=</span> <span class="s1">&#39;Z&#39;</span>
-    <span class="n">PHI</span> <span class="o">=</span> <span class="s1">&#39;PHI&#39;</span>
-    <span class="n">RZ</span> <span class="o">=</span> <span class="s1">&#39;RZ&#39;</span>
-    <span class="n">I</span> <span class="o">=</span> <span class="s1">&#39;I&#39;</span>
-    <span class="n">J</span> <span class="o">=</span> <span class="s1">&#39;J&#39;</span>
-    <span class="n">R</span> <span class="o">=</span> <span class="s1">&#39;R&#39;</span>
-    <span class="n">RADIUS</span> <span class="o">=</span> <span class="s1">&#39;RADIUS&#39;</span>
-    <span class="n">SPEED</span> <span class="o">=</span> <span class="s1">&#39;SPEED&#39;</span>
-    <span class="n">ACCEL</span> <span class="o">=</span> <span class="s1">&#39;ACCEL&#39;</span>
-    <span class="n">MODE</span> <span class="o">=</span> <span class="s1">&#39;MODE&#39;</span>
-    <span class="n">MOTOR_MODE</span> <span class="o">=</span> <span class="s1">&#39;MOTOR_MODE&#39;</span>
-    <span class="n">INTERFACE</span> <span class="o">=</span> <span class="s1">&#39;INTERFACE&#39;</span>
-    <span class="n">AXIS_MASK</span> <span class="o">=</span> <span class="s1">&#39;AXIS_MASK&#39;</span>
-    <span class="n">ELBOW</span> <span class="o">=</span> <span class="s1">&#39;ELBOW&#39;</span>
-    <span class="n">STATE</span> <span class="o">=</span> <span class="s1">&#39;STATE&#39;</span>
-    <span class="n">MS</span> <span class="o">=</span> <span class="s1">&#39;MS&#39;</span>
-    <span class="n">PERCENT</span> <span class="o">=</span> <span class="s1">&#39;PERCENT&#39;</span>
-    <span class="n">AXIS</span> <span class="o">=</span> <span class="s1">&#39;AXIS&#39;</span>
-    <span class="n">STEP</span> <span class="o">=</span> <span class="s1">&#39;STEP&#39;</span>
-    <span class="n">JOINT</span> <span class="o">=</span> <span class="s1">&#39;JOINT&#39;</span>
-    <span class="n">DEG</span> <span class="o">=</span> <span class="s1">&#39;DEG&#39;</span>
-    <span class="n">ROWS</span> <span class="o">=</span> <span class="s1">&#39;ROWS&#39;</span>
-    <span class="n">COLS</span> <span class="o">=</span> <span class="s1">&#39;COLS&#39;</span>
-    <span class="n">ROW_PITCH</span> <span class="o">=</span> <span class="s1">&#39;ROW_PITCH&#39;</span>
-    <span class="n">COL_PITCH</span> <span class="o">=</span> <span class="s1">&#39;COL_PITCH&#39;</span>
-    <span class="n">NAME</span> <span class="o">=</span> <span class="s1">&#39;NAME&#39;</span>
-    <span class="n">INDEX</span> <span class="o">=</span> <span class="s1">&#39;INDEX&#39;</span>
-    <span class="n">ROW</span> <span class="o">=</span> <span class="s1">&#39;ROW&#39;</span>
-    <span class="n">COL</span> <span class="o">=</span> <span class="s1">&#39;COL&#39;</span>
-    <span class="n">APPROACH_Z</span> <span class="o">=</span> <span class="s1">&#39;APPROACH_Z&#39;</span>
-    <span class="n">RETRACT_Z</span> <span class="o">=</span> <span class="s1">&#39;RETRACT_Z&#39;</span>
-    <span class="n">CLEARANCE</span> <span class="o">=</span> <span class="s1">&#39;CLEARANCE&#39;</span>
-    <span class="n">ARCH_HEIGHT</span> <span class="o">=</span> <span class="s1">&#39;ARCH_HEIGHT&#39;</span>
-    <span class="n">ARCH</span> <span class="o">=</span> <span class="s1">&#39;ARCH&#39;</span>
-    <span class="n">TIMEOUT</span> <span class="o">=</span> <span class="s1">&#39;TIMEOUT&#39;</span>
-    <span class="n">DIST</span> <span class="o">=</span> <span class="s1">&#39;DIST&#39;</span>
-    <span class="n">ANGLE</span> <span class="o">=</span> <span class="s1">&#39;ANGLE&#39;</span>
-    <span class="n">DX</span> <span class="o">=</span> <span class="s1">&#39;DX&#39;</span>
-    <span class="n">DY</span> <span class="o">=</span> <span class="s1">&#39;DY&#39;</span>
-    <span class="n">START_X</span> <span class="o">=</span> <span class="s1">&#39;START_X&#39;</span>
-    <span class="n">START_Y</span> <span class="o">=</span> <span class="s1">&#39;START_Y&#39;</span>
-    <span class="n">Z_UP</span> <span class="o">=</span> <span class="s1">&#39;Z_UP&#39;</span>
-    <span class="n">Z_DOWN</span> <span class="o">=</span> <span class="s1">&#39;Z_DOWN&#39;</span>
-    <span class="n">COUNT</span> <span class="o">=</span> <span class="s1">&#39;COUNT&#39;</span>
-    <span class="n">X_MIN</span> <span class="o">=</span> <span class="s1">&#39;X_MIN&#39;</span>
-    <span class="n">X_MAX</span> <span class="o">=</span> <span class="s1">&#39;X_MAX&#39;</span>
-    <span class="n">Y_MIN</span> <span class="o">=</span> <span class="s1">&#39;Y_MIN&#39;</span>
-    <span class="n">Y_MAX</span> <span class="o">=</span> <span class="s1">&#39;Y_MAX&#39;</span>
-    <span class="n">SHAPE</span> <span class="o">=</span> <span class="s1">&#39;SHAPE&#39;</span></div>
+    <span class="n">X</span> <span class="o">=</span> <span class="s1">'X'</span>
+    <span class="n">Y</span> <span class="o">=</span> <span class="s1">'Y'</span>
+    <span class="n">Z</span> <span class="o">=</span> <span class="s1">'Z'</span>
+    <span class="n">PHI</span> <span class="o">=</span> <span class="s1">'PHI'</span>
+    <span class="n">RZ</span> <span class="o">=</span> <span class="s1">'RZ'</span>
+    <span class="n">I</span> <span class="o">=</span> <span class="s1">'I'</span>
+    <span class="n">J</span> <span class="o">=</span> <span class="s1">'J'</span>
+    <span class="n">R</span> <span class="o">=</span> <span class="s1">'R'</span>
+    <span class="n">RADIUS</span> <span class="o">=</span> <span class="s1">'RADIUS'</span>
+    <span class="n">SPEED</span> <span class="o">=</span> <span class="s1">'SPEED'</span>
+    <span class="n">ACCEL</span> <span class="o">=</span> <span class="s1">'ACCEL'</span>
+    <span class="n">MODE</span> <span class="o">=</span> <span class="s1">'MODE'</span>
+    <span class="n">MOTOR_MODE</span> <span class="o">=</span> <span class="s1">'MOTOR_MODE'</span>
+    <span class="n">INTERFACE</span> <span class="o">=</span> <span class="s1">'INTERFACE'</span>
+    <span class="n">AXIS_MASK</span> <span class="o">=</span> <span class="s1">'AXIS_MASK'</span>
+    <span class="n">ELBOW</span> <span class="o">=</span> <span class="s1">'ELBOW'</span>
+    <span class="n">STATE</span> <span class="o">=</span> <span class="s1">'STATE'</span>
+    <span class="n">MS</span> <span class="o">=</span> <span class="s1">'MS'</span>
+    <span class="n">PERCENT</span> <span class="o">=</span> <span class="s1">'PERCENT'</span>
+    <span class="n">AXIS</span> <span class="o">=</span> <span class="s1">'AXIS'</span>
+    <span class="n">STEP</span> <span class="o">=</span> <span class="s1">'STEP'</span>
+    <span class="n">JOINT</span> <span class="o">=</span> <span class="s1">'JOINT'</span>
+    <span class="n">DEG</span> <span class="o">=</span> <span class="s1">'DEG'</span>
+    <span class="n">ROWS</span> <span class="o">=</span> <span class="s1">'ROWS'</span>
+    <span class="n">COLS</span> <span class="o">=</span> <span class="s1">'COLS'</span>
+    <span class="n">ROW_PITCH</span> <span class="o">=</span> <span class="s1">'ROW_PITCH'</span>
+    <span class="n">COL_PITCH</span> <span class="o">=</span> <span class="s1">'COL_PITCH'</span>
+    <span class="n">NAME</span> <span class="o">=</span> <span class="s1">'NAME'</span>
+    <span class="n">INDEX</span> <span class="o">=</span> <span class="s1">'INDEX'</span>
+    <span class="n">ROW</span> <span class="o">=</span> <span class="s1">'ROW'</span>
+    <span class="n">COL</span> <span class="o">=</span> <span class="s1">'COL'</span>
+    <span class="n">APPROACH_Z</span> <span class="o">=</span> <span class="s1">'APPROACH_Z'</span>
+    <span class="n">RETRACT_Z</span> <span class="o">=</span> <span class="s1">'RETRACT_Z'</span>
+    <span class="n">CLEARANCE</span> <span class="o">=</span> <span class="s1">'CLEARANCE'</span>
+    <span class="n">ARCH_HEIGHT</span> <span class="o">=</span> <span class="s1">'ARCH_HEIGHT'</span>
+    <span class="n">ARCH</span> <span class="o">=</span> <span class="s1">'ARCH'</span>
+    <span class="n">TIMEOUT</span> <span class="o">=</span> <span class="s1">'TIMEOUT'</span>
+    <span class="n">DIST</span> <span class="o">=</span> <span class="s1">'DIST'</span>
+    <span class="n">ANGLE</span> <span class="o">=</span> <span class="s1">'ANGLE'</span>
+    <span class="n">DX</span> <span class="o">=</span> <span class="s1">'DX'</span>
+    <span class="n">DY</span> <span class="o">=</span> <span class="s1">'DY'</span>
+    <span class="n">START_X</span> <span class="o">=</span> <span class="s1">'START_X'</span>
+    <span class="n">START_Y</span> <span class="o">=</span> <span class="s1">'START_Y'</span>
+    <span class="n">Z_UP</span> <span class="o">=</span> <span class="s1">'Z_UP'</span>
+    <span class="n">Z_DOWN</span> <span class="o">=</span> <span class="s1">'Z_DOWN'</span>
+    <span class="n">COUNT</span> <span class="o">=</span> <span class="s1">'COUNT'</span>
+    <span class="n">X_MIN</span> <span class="o">=</span> <span class="s1">'X_MIN'</span>
+    <span class="n">X_MAX</span> <span class="o">=</span> <span class="s1">'X_MAX'</span>
+    <span class="n">Y_MIN</span> <span class="o">=</span> <span class="s1">'Y_MIN'</span>
+    <span class="n">Y_MAX</span> <span class="o">=</span> <span class="s1">'Y_MAX'</span>
+    <span class="n">SHAPE</span> <span class="o">=</span> <span class="s1">'SHAPE'</span></div>
 
 </pre></div>
 
@@ -208,13 +208,13 @@
         <li class="right" >
           <a href="../../../../../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../../../../../index.html">scaralang https://github.com/vroncevic/scaralang/releases documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../../../../../../index.html">scaralang 1.1.2 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../../../../index.html" >Module code</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">scaralang.core.model.dsl.ast.instruction_param</a></li> 
       </ul>
     </div>
     <div class="footer" role="contentinfo">
-    &#169; Copyright 2026, Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;.
+    &#169; Copyright 2027, Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;.
       Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
     </div>
   </body>

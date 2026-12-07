@@ -1,6 +1,6 @@
 # -*- coding: UTF-8 -*-
 #
-# Copyright (c) 2026, Vladimir Roncevic <elektron.ronca@gmail.com>
+# Copyright (c) 2027, Vladimir Roncevic <elektron.ronca@gmail.com>
 # All rights reserved.
 #
 # Distributed under the GNU General Public License (GPL) version 3.
@@ -16,10 +16,10 @@ Info
 from __future__ import annotations
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = 'Copyright (c) 2026, Vladimir Roncevic'
+__copyright__ = 'Copyright (c) 2027, Vladimir Roncevic'
 __credits__ = ['Vladimir Roncevic']
 __license__ = 'GPL-3.0-or-later'
-__version__ = '1.1.1'
+__version__ = '1.1.2'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'

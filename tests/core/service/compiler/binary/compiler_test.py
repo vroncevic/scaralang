@@ -4,7 +4,7 @@
 Module
     compiler_test.py
 Copyright
-    Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     scaralang is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -38,10 +38,10 @@ from scaralang.core.service.compiler.binary.metrics.icalculator import IMetricsC
 from scaralang.core.service.compiler.binary.step.dispatcher.idispatcher import IWaypointStepDispatcher
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2026, https://vroncevic.github.io/scaralang'
+__copyright__ = '(C) 2027, https://vroncevic.github.io/scaralang'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/scaralang/blob/dev/LICENSE'
-__version__ = '1.1.1'
+__version__ = '1.1.2'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'
@@ -123,7 +123,7 @@ class TestBinaryCompiler(TestCase):
 
     def test_get_version(self) -> None:
         '''Verifies get_version returns valid version string.'''
-        self.assertEqual(self.compiler.get_version(), '1.1.1')
+        self.assertEqual(self.compiler.get_version(), '1.1.2')
 
 
 if __name__ == '__main__':
