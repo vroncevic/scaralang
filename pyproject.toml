@@ -1,3 +1,58 @@
 [build-system]
-requires = ['setuptools', 'wheel']
-build-backend = 'setuptools.build_meta'
+requires = ["setuptools>=77.0.0", "packaging>=24.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scaralang"
+version = "1.1.2"
+description = "SCARA Robotics Domain-Specific Language (DSL) Toolchain, Compiler, and Binary Protocol Codec."
+readme = { file = "README.md", content-type = "text/markdown" }
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+authors = [
+    { name = "Vladimir Roncevic", email = "elektron.ronca@gmail.com" }
+]
+keywords = [
+    "scara",
+    "dsl",
+    "compiler",
+    "parser",
+    "lexer",
+    "linter",
+    "robotics",
+    "binary-protocol",
+    "toolchain",
+]
+classifiers = [
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+dependencies = [
+    "ats-utilities",
+]
+
+[project.urls]
+Homepage = "https://github.com/vroncevic/scaralang"
+Repository = "https://github.com/vroncevic/scaralang"
+
+[dependency-groups]
+dev = [
+    "build",
+    "coverage",
+    "pylint",
+]
+docs = [
+    "sphinx",
+]
+
+[tool.setuptools.packages.find]
+include = ["scaralang*"]
+exclude = ["tests*"]
+
+[tool.setuptools.package-data]
+scaralang = ["**/*"]
+
+[tool.setuptools.exclude-package-data]
+scaralang = ["*.editorconfig", "**/*.editorconfig", "*.pyc", "**/*.pyc", "*.pyo", "**/*.pyo"]

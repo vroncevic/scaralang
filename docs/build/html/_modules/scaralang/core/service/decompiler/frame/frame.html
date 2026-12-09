@@ -4,11 +4,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>scaralang.core.service.decompiler.frame.frame &#8212; scaralang https://github.com/vroncevic/scaralang/releases documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../../../../../_static/pygments.css?v=fa44fd50" />
+    <title>scaralang.core.service.decompiler.frame.frame &#8212; scaralang 1.1.2 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/classic.css?v=514cf933" />
     
-    <script src="../../../../../../_static/documentation_options.js?v=d8dba6ca"></script>
+    <script src="../../../../../../_static/documentation_options.js?v=6f037312"></script>
     <script src="../../../../../../_static/doctools.js?v=888ff710"></script>
     <script src="../../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     
@@ -24,7 +24,7 @@
         <li class="right" >
           <a href="../../../../../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../../../../../index.html">scaralang https://github.com/vroncevic/scaralang/releases documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../../../../../../index.html">scaralang 1.1.2 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../../../../index.html" accesskey="U">Module code</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">scaralang.core.service.decompiler.frame.frame</a></li> 
       </ul>
@@ -38,11 +38,11 @@
   <h1>Source code for scaralang.core.service.decompiler.frame.frame</h1><div class="highlight"><pre>
 <span></span><span class="c1"># -*- coding: UTF-8 -*-</span>
 
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 <span class="sd">Module</span>
 <span class="sd">    frame.py</span>
 <span class="sd">Copyright</span>
-<span class="sd">    Copyright (C) 2026 Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;</span>
+<span class="sd">    Copyright (C) 2027 Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;</span>
 <span class="sd">    scaralang is free software: you can redistribute it and/or modify it</span>
 <span class="sd">    under the terms of the GNU General Public License as published by the</span>
 <span class="sd">    Free Software Foundation, either version 3 of the License, or</span>
@@ -55,41 +55,41 @@
 <span class="sd">    with this program. If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
 <span class="sd">Info</span>
 <span class="sd">    Service translating single binary wire frames into SCARA DSL command text.</span>
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 
-<span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">annotations</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span> <span class="nn">math</span> <span class="kn">import</span> <span class="n">degrees</span>
-<span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">ClassVar</span><span class="p">,</span> <span class="n">Final</span><span class="p">,</span> <span class="n">Literal</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">degrees</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClassVar</span><span class="p">,</span> <span class="n">Final</span><span class="p">,</span> <span class="n">Literal</span>
 
-<span class="kn">from</span> <span class="nn">scaralang.core.model.dsl.ast.command_type</span> <span class="kn">import</span> <span class="n">ScaraCommandType</span>
-<span class="kn">from</span> <span class="nn">scaralang.core.model.dsl.ast.instruction_param</span> <span class="kn">import</span> <span class="n">ScaraInstructionParam</span>
-<span class="kn">from</span> <span class="nn">scaralang.core.model.dsl.ast.pneumatic_state</span> <span class="kn">import</span> <span class="n">PneumaticState</span>
-<span class="kn">from</span> <span class="nn">scaralang.core.model.kinematics.pose.point_2d</span> <span class="kn">import</span> <span class="n">Point2D</span>
-<span class="kn">from</span> <span class="nn">scaralang.core.model.motor.mode</span> <span class="kn">import</span> <span class="n">MotorDriveMode</span>
-<span class="kn">from</span> <span class="nn">scaralang.core.model.protocol.frame</span> <span class="kn">import</span> <span class="n">BinaryFrame</span>
-<span class="kn">from</span> <span class="nn">scaralang.core.model.protocol.joint_steps</span> <span class="kn">import</span> <span class="n">JointSteps</span>
-<span class="kn">from</span> <span class="nn">scaralang.core.model.protocol.message</span> <span class="kn">import</span> <span class="n">MessageId</span>
-<span class="kn">from</span> <span class="nn">scaralang.core.service.kinematics.solver.analytical.planar.isolver</span> <span class="kn">import</span> <span class="n">IPlanarKinematicsSolver</span>
-<span class="kn">from</span> <span class="nn">scaralang.core.service.kinematics.transmission.iconverter</span> <span class="kn">import</span> <span class="n">IJointStepTransmissionConverter</span>
-<span class="kn">from</span> <span class="nn">scaralang.core.service.motor.wire</span> <span class="kn">import</span> <span class="n">WireModeConverter</span>
-<span class="kn">from</span> <span class="nn">scaralang.core.service.protocol.iactuator_unpacker</span> <span class="kn">import</span> <span class="n">IBinaryActuatorPayloadUnpacker</span>
-<span class="kn">from</span> <span class="nn">scaralang.core.service.protocol.imotion_unpacker</span> <span class="kn">import</span> <span class="n">IBinaryMotionPayloadUnpacker</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scaralang.core.model.dsl.ast.command_type</span><span class="w"> </span><span class="kn">import</span> <span class="n">ScaraCommandType</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scaralang.core.model.dsl.ast.instruction_param</span><span class="w"> </span><span class="kn">import</span> <span class="n">ScaraInstructionParam</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scaralang.core.model.dsl.ast.pneumatic_state</span><span class="w"> </span><span class="kn">import</span> <span class="n">PneumaticState</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scaralang.core.model.kinematics.pose.point_2d</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point2D</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scaralang.core.model.motor.mode</span><span class="w"> </span><span class="kn">import</span> <span class="n">MotorDriveMode</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scaralang.core.model.protocol.frame</span><span class="w"> </span><span class="kn">import</span> <span class="n">BinaryFrame</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scaralang.core.model.protocol.joint_steps</span><span class="w"> </span><span class="kn">import</span> <span class="n">JointSteps</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scaralang.core.model.protocol.message</span><span class="w"> </span><span class="kn">import</span> <span class="n">MessageId</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scaralang.core.service.kinematics.solver.analytical.planar.isolver</span><span class="w"> </span><span class="kn">import</span> <span class="n">IPlanarKinematicsSolver</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scaralang.core.service.kinematics.transmission.iconverter</span><span class="w"> </span><span class="kn">import</span> <span class="n">IJointStepTransmissionConverter</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scaralang.core.service.motor.wire</span><span class="w"> </span><span class="kn">import</span> <span class="n">WireModeConverter</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scaralang.core.service.protocol.iactuator_unpacker</span><span class="w"> </span><span class="kn">import</span> <span class="n">IBinaryActuatorPayloadUnpacker</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scaralang.core.service.protocol.imotion_unpacker</span><span class="w"> </span><span class="kn">import</span> <span class="n">IBinaryMotionPayloadUnpacker</span>
 
-<span class="n">__author__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2026, https://vroncevic.github.io/scaralang&#39;</span>
-<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Vladimir Roncevic&#39;</span><span class="p">,</span> <span class="s1">&#39;Python Software Foundation&#39;</span><span class="p">]</span>
-<span class="n">__license__</span> <span class="o">=</span> <span class="s1">&#39;https://github.com/vroncevic/scaralang/blob/dev/LICENSE&#39;</span>
-<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;1.1.1&#39;</span>
-<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__email__</span> <span class="o">=</span> <span class="s1">&#39;elektron.ronca@gmail.com&#39;</span>
-<span class="n">__status__</span> <span class="o">=</span> <span class="s1">&#39;Updated&#39;</span>
+<span class="n">__author__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">'(C) 2027, https://vroncevic.github.io/scaralang'</span>
+<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Vladimir Roncevic'</span><span class="p">,</span> <span class="s1">'Python Software Foundation'</span><span class="p">]</span>
+<span class="n">__license__</span> <span class="o">=</span> <span class="s1">'https://github.com/vroncevic/scaralang/blob/dev/LICENSE'</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s1">'1.1.2'</span>
+<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__email__</span> <span class="o">=</span> <span class="s1">'elektron.ronca@gmail.com'</span>
+<span class="n">__status__</span> <span class="o">=</span> <span class="s1">'Updated'</span>
 
 
 <div class="viewcode-block" id="FrameDecompiler">
 <a class="viewcode-back" href="../../../../../../scaralang.core.service.decompiler.frame.frame.html#scaralang.core.service.decompiler.frame.frame.FrameDecompiler">[docs]</a>
-<span class="k">class</span> <span class="nc">FrameDecompiler</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">FrameDecompiler</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">'''</span>
 <span class="sd">        Service translating single binary protocol frames into SCARA DSL script commands.</span>
 
 <span class="sd">        It defines:</span>
@@ -109,12 +109,12 @@
 <span class="sd">                | __init__ - Initializes frame decompiler with injected collaborators.</span>
 <span class="sd">                | decompile_frame - Decodes single BinaryFrame into a SCARA DSL command string.</span>
 <span class="sd">                | get_version - Returns the frame decompiler version string.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
+<span class="sd">    '''</span>
 
     <span class="n">_WAIT_PAYLOAD_SIZE</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="mi">4</span>
     <span class="n">_OVERRIDE_PAYLOAD_SIZE</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
     <span class="n">_JOG_PAYLOAD_SIZE</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="mi">5</span>
-    <span class="n">_BYTE_ORDER</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="n">Literal</span><span class="p">[</span><span class="s1">&#39;little&#39;</span><span class="p">,</span> <span class="s1">&#39;big&#39;</span><span class="p">]]</span> <span class="o">=</span> <span class="s1">&#39;little&#39;</span>
+    <span class="n">_BYTE_ORDER</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="n">Literal</span><span class="p">[</span><span class="s1">'little'</span><span class="p">,</span> <span class="s1">'big'</span><span class="p">]]</span> <span class="o">=</span> <span class="s1">'little'</span>
     <span class="n">_JOINT_INDEX_OFFSET</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
 
     <span class="n">_SIMPLE_COMMANDS</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
@@ -131,7 +131,7 @@
     <span class="n">_motion_unpacker</span><span class="p">:</span> <span class="n">IBinaryMotionPayloadUnpacker</span>
     <span class="n">_actuator_unpacker</span><span class="p">:</span> <span class="n">IBinaryActuatorPayloadUnpacker</span>
 
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="o">*</span><span class="p">,</span>
         <span class="n">planar</span><span class="p">:</span> <span class="n">IPlanarKinematicsSolver</span><span class="p">,</span>
@@ -139,7 +139,7 @@
         <span class="n">motion_unpacker</span><span class="p">:</span> <span class="n">IBinaryMotionPayloadUnpacker</span><span class="p">,</span>
         <span class="n">actuator_unpacker</span><span class="p">:</span> <span class="n">IBinaryActuatorPayloadUnpacker</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Initializes frame decompiler with planar solver, transmission, and unpackers.</span>
 
 <span class="sd">            :param planar: Required IPlanarKinematicsSolver implementation.</span>
@@ -147,7 +147,7 @@
 <span class="sd">            :param motion_unpacker: Required IBinaryMotionPayloadUnpacker implementation.</span>
 <span class="sd">            :param actuator_unpacker: Required IBinaryActuatorPayloadUnpacker implementation.</span>
 <span class="sd">            :exceptions: None.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_planar</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="n">IPlanarKinematicsSolver</span><span class="p">]</span> <span class="o">=</span> <span class="n">planar</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_transmission</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="n">IJointStepTransmissionConverter</span><span class="p">]</span> <span class="o">=</span> <span class="n">transmission</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_motion_unpacker</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="n">IBinaryMotionPayloadUnpacker</span><span class="p">]</span> <span class="o">=</span> <span class="n">motion_unpacker</span>
@@ -155,20 +155,20 @@
 
 <div class="viewcode-block" id="FrameDecompiler.decompile_frame">
 <a class="viewcode-back" href="../../../../../../scaralang.core.service.decompiler.frame.frame.html#scaralang.core.service.decompiler.frame.frame.FrameDecompiler.decompile_frame">[docs]</a>
-    <span class="k">def</span> <span class="nf">decompile_frame</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">frame</span><span class="p">:</span> <span class="n">BinaryFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">decompile_frame</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">frame</span><span class="p">:</span> <span class="n">BinaryFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Decodes a single binary frame into a SCARA DSL command string.</span>
 
 <span class="sd">            :param frame: BinaryFrame instance to decompile.</span>
 <span class="sd">            :return: Formatted SCARA DSL command string or empty string if unmapped.</span>
 <span class="sd">            :exceptions: None.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
         <span class="n">msg_id</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">frame</span><span class="o">.</span><span class="n">msg_id</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">msg_id</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_SIMPLE_COMMANDS</span><span class="p">:</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_SIMPLE_COMMANDS</span><span class="p">[</span><span class="n">msg_id</span><span class="p">]</span>
 
-        <span class="n">result</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span>
+        <span class="n">result</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">''</span>
 
         <span class="k">match</span> <span class="n">msg_id</span><span class="p">:</span>
             <span class="k">case</span> <span class="n">MessageId</span><span class="o">.</span><span class="n">CMD_TOOL_PUMP</span><span class="p">:</span>
@@ -177,7 +177,7 @@
                     <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_actuator_unpacker</span><span class="o">.</span><span class="n">unpack_tool_cmd</span><span class="p">(</span><span class="n">frame</span><span class="o">.</span><span class="n">payload</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
                     <span class="k">else</span> <span class="n">PneumaticState</span><span class="o">.</span><span class="n">OFF</span><span class="o">.</span><span class="n">value</span>
                 <span class="p">)</span>
-                <span class="n">result</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">ScaraCommandType</span><span class="o">.</span><span class="n">PUMP</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">state</span><span class="si">}</span><span class="s1">&#39;</span>
+                <span class="n">result</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">ScaraCommandType</span><span class="o">.</span><span class="n">PUMP</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">state</span><span class="si">}</span><span class="s1">'</span>
 
             <span class="k">case</span> <span class="n">MessageId</span><span class="o">.</span><span class="n">CMD_TOOL_VALVE</span><span class="p">:</span>
                 <span class="n">state</span> <span class="o">=</span> <span class="p">(</span>
@@ -185,23 +185,23 @@
                     <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_actuator_unpacker</span><span class="o">.</span><span class="n">unpack_tool_cmd</span><span class="p">(</span><span class="n">frame</span><span class="o">.</span><span class="n">payload</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
                     <span class="k">else</span> <span class="n">PneumaticState</span><span class="o">.</span><span class="n">OFF</span><span class="o">.</span><span class="n">value</span>
                 <span class="p">)</span>
-                <span class="n">result</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">ScaraCommandType</span><span class="o">.</span><span class="n">VALVE</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">state</span><span class="si">}</span><span class="s1">&#39;</span>
+                <span class="n">result</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">ScaraCommandType</span><span class="o">.</span><span class="n">VALVE</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">state</span><span class="si">}</span><span class="s1">'</span>
 
             <span class="k">case</span> <span class="n">MessageId</span><span class="o">.</span><span class="n">CMD_WAIT</span><span class="p">:</span>
                 <span class="n">delay_ms</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="o">.</span><span class="n">from_bytes</span><span class="p">(</span>
                     <span class="n">frame</span><span class="o">.</span><span class="n">payload</span><span class="p">[:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_WAIT_PAYLOAD_SIZE</span><span class="p">],</span>
                     <span class="n">byteorder</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_BYTE_ORDER</span><span class="p">,</span>
                 <span class="p">)</span>
-                <span class="n">result</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">ScaraCommandType</span><span class="o">.</span><span class="n">WAIT</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">delay_ms</span><span class="si">}</span><span class="s1">&#39;</span>
+                <span class="n">result</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">ScaraCommandType</span><span class="o">.</span><span class="n">WAIT</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">delay_ms</span><span class="si">}</span><span class="s1">'</span>
 
             <span class="k">case</span> <span class="n">MessageId</span><span class="o">.</span><span class="n">CMD_OVERRIDE</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">frame</span><span class="o">.</span><span class="n">payload</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_OVERRIDE_PAYLOAD_SIZE</span><span class="p">:</span>
-                <span class="n">result</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">ScaraCommandType</span><span class="o">.</span><span class="n">OVERRIDE</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">frame</span><span class="o">.</span><span class="n">payload</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="si">}</span><span class="s1">&#39;</span>
+                <span class="n">result</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">ScaraCommandType</span><span class="o">.</span><span class="n">OVERRIDE</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">frame</span><span class="o">.</span><span class="n">payload</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="si">}</span><span class="s1">'</span>
 
             <span class="k">case</span> <span class="n">MessageId</span><span class="o">.</span><span class="n">CMD_CONFIG_MOTOR</span><span class="p">:</span>
                 <span class="n">mode</span><span class="p">:</span> <span class="n">MotorDriveMode</span> <span class="o">=</span> <span class="n">WireModeConverter</span><span class="o">.</span><span class="n">from_wire_mode</span><span class="p">(</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">_actuator_unpacker</span><span class="o">.</span><span class="n">unpack_motor_config</span><span class="p">(</span><span class="n">frame</span><span class="o">.</span><span class="n">payload</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
                 <span class="p">)</span>
-                <span class="n">result</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">ScaraCommandType</span><span class="o">.</span><span class="n">CONFIG</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s1"> MOTOR </span><span class="si">{</span><span class="n">mode</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s1">&#39;</span>
+                <span class="n">result</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">ScaraCommandType</span><span class="o">.</span><span class="n">CONFIG</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s1"> MOTOR </span><span class="si">{</span><span class="n">mode</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s1">'</span>
 
             <span class="k">case</span> <span class="n">MessageId</span><span class="o">.</span><span class="n">CMD_MOVE_JOINT_STEPS</span><span class="p">:</span>
                 <span class="n">steps</span><span class="p">:</span> <span class="n">JointSteps</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_motion_unpacker</span><span class="o">.</span><span class="n">unpack_joint_steps</span><span class="p">(</span><span class="n">frame</span><span class="o">.</span><span class="n">payload</span><span class="p">)</span>
@@ -213,11 +213,11 @@
                 <span class="p">)</span>
                 <span class="n">point2d</span><span class="p">:</span> <span class="n">Point2D</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_planar</span><span class="o">.</span><span class="n">solve_fk_2d</span><span class="p">(</span><span class="n">angles</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">angles</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
                 <span class="n">result</span> <span class="o">=</span> <span class="p">(</span>
-                    <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">ScaraCommandType</span><span class="o">.</span><span class="n">MOVE_L</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s1"> &#39;</span>
-                    <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">ScaraInstructionParam</span><span class="o">.</span><span class="n">X</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">point2d</span><span class="o">.</span><span class="n">x</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> &#39;</span>
-                    <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">ScaraInstructionParam</span><span class="o">.</span><span class="n">Y</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">point2d</span><span class="o">.</span><span class="n">y</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> &#39;</span>
-                    <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">ScaraInstructionParam</span><span class="o">.</span><span class="n">Z</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">angles</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> &#39;</span>
-                    <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">ScaraInstructionParam</span><span class="o">.</span><span class="n">PHI</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">degrees</span><span class="p">(</span><span class="n">angles</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">&#39;</span>
+                    <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">ScaraCommandType</span><span class="o">.</span><span class="n">MOVE_L</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s1"> '</span>
+                    <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">ScaraInstructionParam</span><span class="o">.</span><span class="n">X</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">point2d</span><span class="o">.</span><span class="n">x</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> '</span>
+                    <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">ScaraInstructionParam</span><span class="o">.</span><span class="n">Y</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">point2d</span><span class="o">.</span><span class="n">y</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> '</span>
+                    <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">ScaraInstructionParam</span><span class="o">.</span><span class="n">Z</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">angles</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> '</span>
+                    <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">ScaraInstructionParam</span><span class="o">.</span><span class="n">PHI</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">degrees</span><span class="p">(</span><span class="n">angles</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">'</span>
                 <span class="p">)</span>
 
             <span class="k">case</span> <span class="n">MessageId</span><span class="o">.</span><span class="n">CMD_JOG_JOINT</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">frame</span><span class="o">.</span><span class="n">payload</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_JOG_PAYLOAD_SIZE</span><span class="p">:</span>
@@ -227,20 +227,20 @@
                     <span class="n">signed</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
                 <span class="p">)</span>
                 <span class="n">joint_num</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">frame</span><span class="o">.</span><span class="n">payload</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">_JOINT_INDEX_OFFSET</span>
-                <span class="n">result</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">ScaraCommandType</span><span class="o">.</span><span class="n">JOG_JOINT</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s1"> J</span><span class="si">{</span><span class="n">joint_num</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">step_delta</span><span class="si">}</span><span class="s1">&#39;</span>
+                <span class="n">result</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">ScaraCommandType</span><span class="o">.</span><span class="n">JOG_JOINT</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s1"> J</span><span class="si">{</span><span class="n">joint_num</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">step_delta</span><span class="si">}</span><span class="s1">'</span>
 
         <span class="k">return</span> <span class="n">result</span></div>
 
 
 <div class="viewcode-block" id="FrameDecompiler.get_version">
 <a class="viewcode-back" href="../../../../../../scaralang.core.service.decompiler.frame.frame.html#scaralang.core.service.decompiler.frame.frame.FrameDecompiler.get_version">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_version</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_version</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Returns the frame decompiler version string.</span>
 
 <span class="sd">            :return: Version string.</span>
 <span class="sd">            :exceptions: None.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
         <span class="k">return</span> <span class="n">__version__</span></div>
 </div>
 
@@ -275,13 +275,13 @@
         <li class="right" >
           <a href="../../../../../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../../../../../index.html">scaralang https://github.com/vroncevic/scaralang/releases documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../../../../../../index.html">scaralang 1.1.2 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../../../../index.html" >Module code</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">scaralang.core.service.decompiler.frame.frame</a></li> 
       </ul>
     </div>
     <div class="footer" role="contentinfo">
-    &#169; Copyright 2026, Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;.
+    &#169; Copyright 2027, Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;.
       Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
     </div>
   </body>

@@ -4,7 +4,7 @@
 Module
     engine_test.py
 Copyright
-    Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     scaralang is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -39,10 +39,10 @@ from scaralang.infrastructure.cli.setup.factory import CLIBundleFactory
 from scaralang.infrastructure.cli.setup.options import CLIBundleOptions
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2026, https://vroncevic.github.io/scaralang'
+__copyright__ = '(C) 2027, https://vroncevic.github.io/scaralang'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/scaralang/blob/dev/LICENSE'
-__version__ = '1.1.1'
+__version__ = '1.1.2'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'
@@ -98,34 +98,34 @@ class TestCLI(TestCase):
 
     def test_cli_run_unknown_command(self) -> None:
         '''Verifies run handles command with no registered executor.'''
-        self.parser.parse_command = MagicMock(return_value=('unregistered_cmd', {}))
+        self.parser.strategy.parse_command = MagicMock(return_value=('unregistered_cmd', {}))
         res = self.cli.run()
         self.assertEqual(res.get('returncode'), 1)
         self.assertIn('not found', str(res.get('stderr')))
 
     def test_cli_run_success(self) -> None:
         '''Verifies run successfully delegates to matched executor.'''
-        self.parser.parse_command = MagicMock(return_value=('info', {'verbose': False}))
+        self.parser.strategy.parse_command = MagicMock(return_value=('info', {'verbose': False}))
         res = self.cli.run()
         self.assertEqual(res.get('returncode'), 0)
 
     def test_cli_run_ats_error(self) -> None:
         '''Verifies run catches ATSValueError and returns error dict.'''
-        self.parser.parse_command = MagicMock(side_effect=ATSValueError('Bad value'))
+        self.parser.strategy.parse_command = MagicMock(side_effect=ATSValueError('Bad value'))
         res = self.cli.run()
         self.assertEqual(res.get('returncode'), 1)
         self.assertIn('Bad value', str(res.get('stderr')))
 
     def test_cli_run_unexpected_error(self) -> None:
         '''Verifies run catches standard exceptions and returns error dict.'''
-        self.parser.parse_command = MagicMock(side_effect=ValueError('Unexpected error'))
+        self.parser.strategy.parse_command = MagicMock(side_effect=ValueError('Unexpected error'))
         res = self.cli.run()
         self.assertEqual(res.get('returncode'), 1)
         self.assertIn('Unexpected error', str(res.get('stderr')))
 
     def test_cli_run_scara_error(self) -> None:
         '''Verifies run catches ScaraError exceptions and returns error dict.'''
-        self.parser.parse_command = MagicMock(side_effect=ScaraError('Scara domain error'))
+        self.parser.strategy.parse_command = MagicMock(side_effect=ScaraError('Scara domain error'))
         res = self.cli.run()
         self.assertEqual(res.get('returncode'), 1)
         self.assertIn('Scara domain error', str(res.get('stderr')))

@@ -4,7 +4,7 @@
 Module
     engine.py
 Copyright
-    Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     scaralang is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -27,7 +27,8 @@ from sys import stdout
 
 from ats_utilities.base.engine import Base
 from ats_utilities.logger.ilogger import ILogger
-from ats_utilities.exceptions import ATSValueError, ATSTypeError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
+from ats_utilities.exceptions.ats_type_error import ATSTypeError
 
 from scaralang.core.model.exceptions.error import ScaraError
 from scaralang.setup.bundle import ScaralangBundle
@@ -35,10 +36,10 @@ from scaralang.setup.validator import ScaralangBundleValidator
 from scaralang.infrastructure.cli.icli import ICLI
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2026, https://vroncevic.github.io/scaralang'
+__copyright__ = '(C) 2027, https://vroncevic.github.io/scaralang'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/scaralang/blob/dev/LICENSE'
-__version__ = '1.1.1'
+__version__ = '1.1.2'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'
@@ -84,7 +85,7 @@ class Scaralang(Base):
                 ] if component
             )
 
-            self._logger = self.get_context().logger
+            self._logger = self.get_bundle().context_bundle.logger
             self._logger.write_log(INFO, '✅ scaralang: engine initialized successfully!')
 
         except (ATSValueError, ATSTypeError) as exc:

@@ -4,7 +4,7 @@
 Module
     engine.py
 Copyright
-    Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     scaralang is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -36,10 +36,10 @@ from scaralang.infrastructure.command.idefinition import ICommandDefinition
 from scaralang.infrastructure.command.iexecutor import ICommandExecutor
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2026, https://vroncevic.github.io/scaralang'
+__copyright__ = '(C) 2027, https://vroncevic.github.io/scaralang'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/scaralang/blob/dev/LICENSE'
-__version__ = '1.1.1'
+__version__ = '1.1.2'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'
@@ -78,7 +78,7 @@ class CLI:
         self._executors: Final[
             Mapping[str, ICommandExecutor[ICommandDefinition, object, object]]
         ] = {pair.definition.name: pair.executor for pair in bundle.commands}
-        self._parser.register_commands([pair.definition for pair in bundle.commands])
+        self._parser.strategy.register_commands([pair.definition for pair in bundle.commands])
 
     def run(self) -> Mapping[str, object]:
         '''
@@ -88,7 +88,7 @@ class CLI:
             :exceptions: None.
         '''
         try:
-            command_name, params = self._parser.parse_command()
+            command_name, params = self._parser.strategy.parse_command()
             if command_name not in self._executors:
                 return {
                     'returncode': 1,

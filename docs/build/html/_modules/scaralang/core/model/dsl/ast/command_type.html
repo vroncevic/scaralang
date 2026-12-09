@@ -4,11 +4,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>scaralang.core.model.dsl.ast.command_type &#8212; scaralang https://github.com/vroncevic/scaralang/releases documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../../../../../_static/pygments.css?v=fa44fd50" />
+    <title>scaralang.core.model.dsl.ast.command_type &#8212; scaralang 1.1.2 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/classic.css?v=514cf933" />
     
-    <script src="../../../../../../_static/documentation_options.js?v=d8dba6ca"></script>
+    <script src="../../../../../../_static/documentation_options.js?v=6f037312"></script>
     <script src="../../../../../../_static/doctools.js?v=888ff710"></script>
     <script src="../../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     
@@ -24,7 +24,7 @@
         <li class="right" >
           <a href="../../../../../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../../../../../index.html">scaralang https://github.com/vroncevic/scaralang/releases documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../../../../../../index.html">scaralang 1.1.2 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../../../../index.html" accesskey="U">Module code</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">scaralang.core.model.dsl.ast.command_type</a></li> 
       </ul>
@@ -38,11 +38,11 @@
   <h1>Source code for scaralang.core.model.dsl.ast.command_type</h1><div class="highlight"><pre>
 <span></span><span class="c1"># -*- coding: UTF-8 -*-</span>
 
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 <span class="sd">Module</span>
 <span class="sd">    command_type.py</span>
 <span class="sd">Copyright</span>
-<span class="sd">    Copyright (C) 2026 Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;</span>
+<span class="sd">    Copyright (C) 2027 Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;</span>
 <span class="sd">    scaralang is free software: you can redistribute it and/or modify it</span>
 <span class="sd">    under the terms of the GNU General Public License as published by the</span>
 <span class="sd">    Free Software Foundation, either version 3 of the License, or</span>
@@ -55,27 +55,27 @@
 <span class="sd">    with this program. If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
 <span class="sd">Info</span>
 <span class="sd">    Defines ScaraCommandType enumeration representing all supported SCARA DSL command types.</span>
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 
-<span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">annotations</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span> <span class="nn">enum</span> <span class="kn">import</span> <span class="n">StrEnum</span><span class="p">,</span> <span class="n">unique</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">StrEnum</span><span class="p">,</span> <span class="n">unique</span>
 
-<span class="n">__author__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2026, https://vroncevic.github.io/scaralang&#39;</span>
-<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Vladimir Roncevic&#39;</span><span class="p">,</span> <span class="s1">&#39;Python Software Foundation&#39;</span><span class="p">]</span>
-<span class="n">__license__</span> <span class="o">=</span> <span class="s1">&#39;https://github.com/vroncevic/scaralang/blob/dev/LICENSE&#39;</span>
-<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;1.1.1&#39;</span>
-<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__email__</span> <span class="o">=</span> <span class="s1">&#39;elektron.ronca@gmail.com&#39;</span>
-<span class="n">__status__</span> <span class="o">=</span> <span class="s1">&#39;Updated&#39;</span>
+<span class="n">__author__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">'(C) 2027, https://vroncevic.github.io/scaralang'</span>
+<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Vladimir Roncevic'</span><span class="p">,</span> <span class="s1">'Python Software Foundation'</span><span class="p">]</span>
+<span class="n">__license__</span> <span class="o">=</span> <span class="s1">'https://github.com/vroncevic/scaralang/blob/dev/LICENSE'</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s1">'1.1.2'</span>
+<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__email__</span> <span class="o">=</span> <span class="s1">'elektron.ronca@gmail.com'</span>
+<span class="n">__status__</span> <span class="o">=</span> <span class="s1">'Updated'</span>
 
 
 <div class="viewcode-block" id="ScaraCommandType">
 <a class="viewcode-back" href="../../../../../../scaralang.core.model.dsl.ast.command_type.html#scaralang.core.model.dsl.ast.command_type.ScaraCommandType">[docs]</a>
 <span class="nd">@unique</span>
-<span class="k">class</span> <span class="nc">ScaraCommandType</span><span class="p">(</span><span class="n">StrEnum</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ScaraCommandType</span><span class="p">(</span><span class="n">StrEnum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
 <span class="sd">        Enumeration of supported SCARA Domain-Specific Language (DSL) command types.</span>
 
 <span class="sd">        It defines:</span>
@@ -122,49 +122,49 @@
 <span class="sd">                | REPEAT - Fixed-count iteration block loop.</span>
 <span class="sd">                | END - Terminal block boundary for DEF or REPEAT.</span>
 <span class="sd">                | ZONE_DEF - Geometric keep-out obstacle zone definition.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
+<span class="sd">    '''</span>
 
-    <span class="n">CONFIG</span> <span class="o">=</span> <span class="s1">&#39;CONFIG&#39;</span>
-    <span class="n">CONFIG_ELBOW</span> <span class="o">=</span> <span class="s1">&#39;CONFIG_ELBOW&#39;</span>
-    <span class="n">CONFIG_MOTOR</span> <span class="o">=</span> <span class="s1">&#39;CONFIG_MOTOR&#39;</span>
-    <span class="n">SPEED</span> <span class="o">=</span> <span class="s1">&#39;SPEED&#39;</span>
-    <span class="n">ACCEL</span> <span class="o">=</span> <span class="s1">&#39;ACCEL&#39;</span>
-    <span class="n">OVERRIDE</span> <span class="o">=</span> <span class="s1">&#39;OVERRIDE&#39;</span>
-    <span class="n">HOME</span> <span class="o">=</span> <span class="s1">&#39;HOME&#39;</span>
-    <span class="n">MOVE_J</span> <span class="o">=</span> <span class="s1">&#39;MOVE_J&#39;</span>
-    <span class="n">MOVE_L</span> <span class="o">=</span> <span class="s1">&#39;MOVE_L&#39;</span>
-    <span class="n">MOVE_REL</span> <span class="o">=</span> <span class="s1">&#39;MOVE_REL&#39;</span>
-    <span class="n">JUMP</span> <span class="o">=</span> <span class="s1">&#39;JUMP&#39;</span>
-    <span class="n">ARC_CW</span> <span class="o">=</span> <span class="s1">&#39;ARC_CW&#39;</span>
-    <span class="n">ARC_CCW</span> <span class="o">=</span> <span class="s1">&#39;ARC_CCW&#39;</span>
-    <span class="n">SPLINE</span> <span class="o">=</span> <span class="s1">&#39;SPLINE&#39;</span>
-    <span class="n">APPROACH</span> <span class="o">=</span> <span class="s1">&#39;APPROACH&#39;</span>
-    <span class="n">RETRACT</span> <span class="o">=</span> <span class="s1">&#39;RETRACT&#39;</span>
-    <span class="n">JOG_AXIS</span> <span class="o">=</span> <span class="s1">&#39;JOG_AXIS&#39;</span>
-    <span class="n">JOG_JOINT</span> <span class="o">=</span> <span class="s1">&#39;JOG_JOINT&#39;</span>
-    <span class="n">ZONE</span> <span class="o">=</span> <span class="s1">&#39;ZONE&#39;</span>
-    <span class="n">TOOL_ORIENT</span> <span class="o">=</span> <span class="s1">&#39;TOOL_ORIENT&#39;</span>
-    <span class="n">FRAME_SET</span> <span class="o">=</span> <span class="s1">&#39;FRAME_SET&#39;</span>
-    <span class="n">FRAME_RESET</span> <span class="o">=</span> <span class="s1">&#39;FRAME_RESET&#39;</span>
-    <span class="n">PALLET_DEF</span> <span class="o">=</span> <span class="s1">&#39;PALLET_DEF&#39;</span>
-    <span class="n">MOVE_PALLET</span> <span class="o">=</span> <span class="s1">&#39;MOVE_PALLET&#39;</span>
-    <span class="n">PROBE</span> <span class="o">=</span> <span class="s1">&#39;PROBE&#39;</span>
-    <span class="n">TOOL</span> <span class="o">=</span> <span class="s1">&#39;TOOL&#39;</span>
-    <span class="n">PUMP</span> <span class="o">=</span> <span class="s1">&#39;PUMP&#39;</span>
-    <span class="n">VALVE</span> <span class="o">=</span> <span class="s1">&#39;VALVE&#39;</span>
-    <span class="n">WAIT</span> <span class="o">=</span> <span class="s1">&#39;WAIT&#39;</span>
-    <span class="n">WAIT_MS</span> <span class="o">=</span> <span class="s1">&#39;WAIT_MS&#39;</span>
-    <span class="n">SYNC</span> <span class="o">=</span> <span class="s1">&#39;SYNC&#39;</span>
-    <span class="n">HOLD</span> <span class="o">=</span> <span class="s1">&#39;HOLD&#39;</span>
-    <span class="n">RESUME</span> <span class="o">=</span> <span class="s1">&#39;RESUME&#39;</span>
-    <span class="n">ESTOP</span> <span class="o">=</span> <span class="s1">&#39;ESTOP&#39;</span>
-    <span class="n">ENABLE</span> <span class="o">=</span> <span class="s1">&#39;ENABLE&#39;</span>
-    <span class="n">DISABLE</span> <span class="o">=</span> <span class="s1">&#39;DISABLE&#39;</span>
-    <span class="n">DEF</span> <span class="o">=</span> <span class="s1">&#39;DEF&#39;</span>
-    <span class="n">CALL</span> <span class="o">=</span> <span class="s1">&#39;CALL&#39;</span>
-    <span class="n">REPEAT</span> <span class="o">=</span> <span class="s1">&#39;REPEAT&#39;</span>
-    <span class="n">END</span> <span class="o">=</span> <span class="s1">&#39;END&#39;</span>
-    <span class="n">ZONE_DEF</span> <span class="o">=</span> <span class="s1">&#39;ZONE_DEF&#39;</span></div>
+    <span class="n">CONFIG</span> <span class="o">=</span> <span class="s1">'CONFIG'</span>
+    <span class="n">CONFIG_ELBOW</span> <span class="o">=</span> <span class="s1">'CONFIG_ELBOW'</span>
+    <span class="n">CONFIG_MOTOR</span> <span class="o">=</span> <span class="s1">'CONFIG_MOTOR'</span>
+    <span class="n">SPEED</span> <span class="o">=</span> <span class="s1">'SPEED'</span>
+    <span class="n">ACCEL</span> <span class="o">=</span> <span class="s1">'ACCEL'</span>
+    <span class="n">OVERRIDE</span> <span class="o">=</span> <span class="s1">'OVERRIDE'</span>
+    <span class="n">HOME</span> <span class="o">=</span> <span class="s1">'HOME'</span>
+    <span class="n">MOVE_J</span> <span class="o">=</span> <span class="s1">'MOVE_J'</span>
+    <span class="n">MOVE_L</span> <span class="o">=</span> <span class="s1">'MOVE_L'</span>
+    <span class="n">MOVE_REL</span> <span class="o">=</span> <span class="s1">'MOVE_REL'</span>
+    <span class="n">JUMP</span> <span class="o">=</span> <span class="s1">'JUMP'</span>
+    <span class="n">ARC_CW</span> <span class="o">=</span> <span class="s1">'ARC_CW'</span>
+    <span class="n">ARC_CCW</span> <span class="o">=</span> <span class="s1">'ARC_CCW'</span>
+    <span class="n">SPLINE</span> <span class="o">=</span> <span class="s1">'SPLINE'</span>
+    <span class="n">APPROACH</span> <span class="o">=</span> <span class="s1">'APPROACH'</span>
+    <span class="n">RETRACT</span> <span class="o">=</span> <span class="s1">'RETRACT'</span>
+    <span class="n">JOG_AXIS</span> <span class="o">=</span> <span class="s1">'JOG_AXIS'</span>
+    <span class="n">JOG_JOINT</span> <span class="o">=</span> <span class="s1">'JOG_JOINT'</span>
+    <span class="n">ZONE</span> <span class="o">=</span> <span class="s1">'ZONE'</span>
+    <span class="n">TOOL_ORIENT</span> <span class="o">=</span> <span class="s1">'TOOL_ORIENT'</span>
+    <span class="n">FRAME_SET</span> <span class="o">=</span> <span class="s1">'FRAME_SET'</span>
+    <span class="n">FRAME_RESET</span> <span class="o">=</span> <span class="s1">'FRAME_RESET'</span>
+    <span class="n">PALLET_DEF</span> <span class="o">=</span> <span class="s1">'PALLET_DEF'</span>
+    <span class="n">MOVE_PALLET</span> <span class="o">=</span> <span class="s1">'MOVE_PALLET'</span>
+    <span class="n">PROBE</span> <span class="o">=</span> <span class="s1">'PROBE'</span>
+    <span class="n">TOOL</span> <span class="o">=</span> <span class="s1">'TOOL'</span>
+    <span class="n">PUMP</span> <span class="o">=</span> <span class="s1">'PUMP'</span>
+    <span class="n">VALVE</span> <span class="o">=</span> <span class="s1">'VALVE'</span>
+    <span class="n">WAIT</span> <span class="o">=</span> <span class="s1">'WAIT'</span>
+    <span class="n">WAIT_MS</span> <span class="o">=</span> <span class="s1">'WAIT_MS'</span>
+    <span class="n">SYNC</span> <span class="o">=</span> <span class="s1">'SYNC'</span>
+    <span class="n">HOLD</span> <span class="o">=</span> <span class="s1">'HOLD'</span>
+    <span class="n">RESUME</span> <span class="o">=</span> <span class="s1">'RESUME'</span>
+    <span class="n">ESTOP</span> <span class="o">=</span> <span class="s1">'ESTOP'</span>
+    <span class="n">ENABLE</span> <span class="o">=</span> <span class="s1">'ENABLE'</span>
+    <span class="n">DISABLE</span> <span class="o">=</span> <span class="s1">'DISABLE'</span>
+    <span class="n">DEF</span> <span class="o">=</span> <span class="s1">'DEF'</span>
+    <span class="n">CALL</span> <span class="o">=</span> <span class="s1">'CALL'</span>
+    <span class="n">REPEAT</span> <span class="o">=</span> <span class="s1">'REPEAT'</span>
+    <span class="n">END</span> <span class="o">=</span> <span class="s1">'END'</span>
+    <span class="n">ZONE_DEF</span> <span class="o">=</span> <span class="s1">'ZONE_DEF'</span></div>
 
 </pre></div>
 
@@ -197,13 +197,13 @@
         <li class="right" >
           <a href="../../../../../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../../../../../index.html">scaralang https://github.com/vroncevic/scaralang/releases documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../../../../../../index.html">scaralang 1.1.2 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../../../../index.html" >Module code</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">scaralang.core.model.dsl.ast.command_type</a></li> 
       </ul>
     </div>
     <div class="footer" role="contentinfo">
-    &#169; Copyright 2026, Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;.
+    &#169; Copyright 2027, Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;.
       Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
     </div>
   </body>

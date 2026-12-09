@@ -4,7 +4,7 @@
 Module
     info_test.py
 Copyright
-    Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     scaralang is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -28,10 +28,10 @@ from scaralang.core.service.info.iinfo import IScaraInfoProvider
 from scaralang.core.service.info.info import ScaraInfoProvider
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2026, https://vroncevic.github.io/scaralang'
+__copyright__ = '(C) 2027, https://vroncevic.github.io/scaralang'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/scaralang/blob/dev/LICENSE'
-__version__ = '1.1.1'
+__version__ = '1.1.2'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'
@@ -60,7 +60,7 @@ class TestScaraInfoProvider(TestCase):
         info = provider.get_info(verbose=False)
         self.assertIsInstance(info, tuple)
         self.assertTrue(any('scaralang: SCARA' in line for line in info))
-        self.assertTrue(any('Version: 1.1.1' in line for line in info))
+        self.assertTrue(any('Version: 1.1.2' in line for line in info))
         self.assertTrue(any('Supported Instructions:' in line for line in info))
         self.assertTrue(any('Binary Protocol Specification:' in line for line in info))
         self.assertFalse(any('Default Kinematic Bounds:' in line for line in info))
@@ -106,7 +106,7 @@ class TestScaraInfoProvider(TestCase):
             Verifies get_version returns valid semantic version string.
         '''
         provider = ScaraInfoProvider()
-        self.assertEqual(provider.get_version(), '1.1.1')
+        self.assertEqual(provider.get_version(), '1.1.2')
 
     def test_protocol_conformance(self) -> None:
         '''

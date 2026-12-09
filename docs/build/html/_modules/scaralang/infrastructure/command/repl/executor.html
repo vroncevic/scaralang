@@ -4,11 +4,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>scaralang.infrastructure.command.repl.executor &#8212; scaralang https://github.com/vroncevic/scaralang/releases documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=fa44fd50" />
+    <title>scaralang.infrastructure.command.repl.executor &#8212; scaralang 1.1.2 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/classic.css?v=514cf933" />
     
-    <script src="../../../../../_static/documentation_options.js?v=d8dba6ca"></script>
+    <script src="../../../../../_static/documentation_options.js?v=6f037312"></script>
     <script src="../../../../../_static/doctools.js?v=888ff710"></script>
     <script src="../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     
@@ -24,7 +24,7 @@
         <li class="right" >
           <a href="../../../../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../../../../index.html">scaralang https://github.com/vroncevic/scaralang/releases documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../../../../../index.html">scaralang 1.1.2 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../../../index.html" accesskey="U">Module code</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">scaralang.infrastructure.command.repl.executor</a></li> 
       </ul>
@@ -38,11 +38,11 @@
   <h1>Source code for scaralang.infrastructure.command.repl.executor</h1><div class="highlight"><pre>
 <span></span><span class="c1"># -*- coding: UTF-8 -*-</span>
 
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 <span class="sd">Module</span>
 <span class="sd">    executor.py</span>
 <span class="sd">Copyright</span>
-<span class="sd">    Copyright (C) 2026 Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;</span>
+<span class="sd">    Copyright (C) 2027 Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;</span>
 <span class="sd">    scaralang is free software: you can redistribute it and/or modify it</span>
 <span class="sd">    under the terms of the GNU General Public License as published by the</span>
 <span class="sd">    Free Software Foundation, either version 3 of the License, or</span>
@@ -55,39 +55,39 @@
 <span class="sd">    with this program. If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
 <span class="sd">Info</span>
 <span class="sd">    Command executor for launching the interactive SCARA DSL REPL console.</span>
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 
-<span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">annotations</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span> <span class="nn">collections.abc</span> <span class="kn">import</span> <span class="n">Mapping</span>
-<span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">Final</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Final</span>
 
-<span class="kn">from</span> <span class="nn">scaralang.core.model.exceptions.error</span> <span class="kn">import</span> <span class="n">ScaraError</span>
-<span class="kn">from</span> <span class="nn">scaralang.core.model.repl.context</span> <span class="kn">import</span> <span class="n">ReplSessionContext</span>
-<span class="kn">from</span> <span class="nn">scaralang.core.service.repl.context.factory</span> <span class="kn">import</span> <span class="n">ReplSessionContextFactory</span>
-<span class="kn">from</span> <span class="nn">scaralang.infrastructure.cli.repl.compiler.irepl_single_command_compiler</span> <span class="kn">import</span> <span class="n">IReplSingleCommandCompiler</span>
-<span class="kn">from</span> <span class="nn">scaralang.infrastructure.cli.repl.dispatch.irepl_command_dispatcher</span> <span class="kn">import</span> <span class="n">IReplCommandDispatcher</span>
-<span class="kn">from</span> <span class="nn">scaralang.infrastructure.cli.repl.input.irepl_line_reader</span> <span class="kn">import</span> <span class="n">IReplLineReader</span>
-<span class="kn">from</span> <span class="nn">scaralang.infrastructure.cli.repl.output.irepl_output_writer</span> <span class="kn">import</span> <span class="n">IReplOutputWriter</span>
-<span class="kn">from</span> <span class="nn">scaralang.infrastructure.cli.repl.presentation.irepl_response_presenter</span> <span class="kn">import</span> <span class="n">IReplResponsePresenter</span>
-<span class="kn">from</span> <span class="nn">scaralang.infrastructure.cli.repl.transmission.irepl_frame_transmitter</span> <span class="kn">import</span> <span class="n">IReplFrameTransmitter</span>
-<span class="kn">from</span> <span class="nn">scaralang.infrastructure.command.idefinition</span> <span class="kn">import</span> <span class="n">ICommandDefinition</span>
-<span class="kn">from</span> <span class="nn">scaralang.infrastructure.command.repl.dependencies</span> <span class="kn">import</span> <span class="n">ReplDependencies</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scaralang.core.model.exceptions.error</span><span class="w"> </span><span class="kn">import</span> <span class="n">ScaraError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scaralang.core.model.repl.context</span><span class="w"> </span><span class="kn">import</span> <span class="n">ReplSessionContext</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scaralang.core.service.repl.context.factory</span><span class="w"> </span><span class="kn">import</span> <span class="n">ReplSessionContextFactory</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scaralang.infrastructure.cli.repl.compiler.irepl_single_command_compiler</span><span class="w"> </span><span class="kn">import</span> <span class="n">IReplSingleCommandCompiler</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scaralang.infrastructure.cli.repl.dispatch.irepl_command_dispatcher</span><span class="w"> </span><span class="kn">import</span> <span class="n">IReplCommandDispatcher</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scaralang.infrastructure.cli.repl.input.irepl_line_reader</span><span class="w"> </span><span class="kn">import</span> <span class="n">IReplLineReader</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scaralang.infrastructure.cli.repl.output.irepl_output_writer</span><span class="w"> </span><span class="kn">import</span> <span class="n">IReplOutputWriter</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scaralang.infrastructure.cli.repl.presentation.irepl_response_presenter</span><span class="w"> </span><span class="kn">import</span> <span class="n">IReplResponsePresenter</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scaralang.infrastructure.cli.repl.transmission.irepl_frame_transmitter</span><span class="w"> </span><span class="kn">import</span> <span class="n">IReplFrameTransmitter</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scaralang.infrastructure.command.idefinition</span><span class="w"> </span><span class="kn">import</span> <span class="n">ICommandDefinition</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scaralang.infrastructure.command.repl.dependencies</span><span class="w"> </span><span class="kn">import</span> <span class="n">ReplDependencies</span>
 
-<span class="n">__author__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2026, https://vroncevic.github.io/scaralang&#39;</span>
-<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Vladimir Roncevic&#39;</span><span class="p">,</span> <span class="s1">&#39;Python Software Foundation&#39;</span><span class="p">]</span>
-<span class="n">__license__</span> <span class="o">=</span> <span class="s1">&#39;https://github.com/vroncevic/scaralang/blob/dev/LICENSE&#39;</span>
-<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;1.1.1&#39;</span>
-<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__email__</span> <span class="o">=</span> <span class="s1">&#39;elektron.ronca@gmail.com&#39;</span>
-<span class="n">__status__</span> <span class="o">=</span> <span class="s1">&#39;Updated&#39;</span>
+<span class="n">__author__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">'(C) 2027, https://vroncevic.github.io/scaralang'</span>
+<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Vladimir Roncevic'</span><span class="p">,</span> <span class="s1">'Python Software Foundation'</span><span class="p">]</span>
+<span class="n">__license__</span> <span class="o">=</span> <span class="s1">'https://github.com/vroncevic/scaralang/blob/dev/LICENSE'</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s1">'1.1.2'</span>
+<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__email__</span> <span class="o">=</span> <span class="s1">'elektron.ronca@gmail.com'</span>
+<span class="n">__status__</span> <span class="o">=</span> <span class="s1">'Updated'</span>
 
 
 <div class="viewcode-block" id="ReplCommandExecutor">
 <a class="viewcode-back" href="../../../../../scaralang.infrastructure.command.repl.executor.html#scaralang.infrastructure.command.repl.executor.ReplCommandExecutor">[docs]</a>
-<span class="k">class</span> <span class="nc">ReplCommandExecutor</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ReplCommandExecutor</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">'''</span>
 <span class="sd">        Command executor orchestrating the interactive REPL event loop.</span>
 
 <span class="sd">        It defines:</span>
@@ -106,7 +106,7 @@
 <span class="sd">                | run_session - Executes the REPL read-eval-print loop.</span>
 <span class="sd">                | emit - Emits text to output writer.</span>
 <span class="sd">                | get_definition - Returns the command definition metadata.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
+<span class="sd">    '''</span>
 
     <span class="n">_definition</span><span class="p">:</span> <span class="n">ICommandDefinition</span>
     <span class="n">_reader</span><span class="p">:</span> <span class="n">IReplLineReader</span>
@@ -116,19 +116,19 @@
     <span class="n">_transmitter</span><span class="p">:</span> <span class="n">IReplFrameTransmitter</span>
     <span class="n">_presenter</span><span class="p">:</span> <span class="n">IReplResponsePresenter</span>
 
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="o">*</span><span class="p">,</span>
         <span class="n">definition</span><span class="p">:</span> <span class="n">ICommandDefinition</span><span class="p">,</span>
         <span class="n">dependencies</span><span class="p">:</span> <span class="n">ReplDependencies</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Initializes the REPL command executor with injected collaborators.</span>
 
 <span class="sd">            :param definition: Injected command definition metadata.</span>
 <span class="sd">            :param dependencies: Injected collaborator dependencies container.</span>
 <span class="sd">            :exceptions: None.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_definition</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="n">ICommandDefinition</span><span class="p">]</span> <span class="o">=</span> <span class="n">definition</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_reader</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="n">IReplLineReader</span><span class="p">]</span> <span class="o">=</span> <span class="n">dependencies</span><span class="o">.</span><span class="n">reader</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_writer</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="n">IReplOutputWriter</span><span class="p">]</span> <span class="o">=</span> <span class="n">dependencies</span><span class="o">.</span><span class="n">writer</span>
@@ -139,22 +139,22 @@
 
 <div class="viewcode-block" id="ReplCommandExecutor.execute">
 <a class="viewcode-back" href="../../../../../scaralang.infrastructure.command.repl.executor.html#scaralang.infrastructure.command.repl.executor.ReplCommandExecutor.execute">[docs]</a>
-    <span class="k">def</span> <span class="nf">execute</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">execute</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="o">*</span><span class="p">,</span>
         <span class="n">params</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">],</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Executes the REPL subcommand.</span>
 
 <span class="sd">            :param params: Subcommand parameters from CLI parser.</span>
 <span class="sd">            :return: The result mapping of the subcommand execution.</span>
 <span class="sd">            :exceptions: None.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-        <span class="n">raw_endpoint</span> <span class="o">=</span> <span class="n">params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;endpoint&#39;</span><span class="p">)</span>
+<span class="sd">        '''</span>
+        <span class="n">raw_endpoint</span> <span class="o">=</span> <span class="n">params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'endpoint'</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">raw_endpoint</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">raw_endpoint</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
-            <span class="n">dry_run</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;dry_run&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">))</span>
+            <span class="n">dry_run</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">params</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'dry_run'</span><span class="p">,</span> <span class="kc">False</span><span class="p">))</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_transmitter</span><span class="o">.</span><span class="n">configure</span><span class="p">(</span>
                 <span class="n">endpoint</span><span class="o">=</span><span class="n">raw_endpoint</span><span class="o">.</span><span class="n">strip</span><span class="p">(),</span> <span class="n">dry_run</span><span class="o">=</span><span class="n">dry_run</span>
             <span class="p">)</span>
@@ -162,23 +162,23 @@
         <span class="n">context</span><span class="p">:</span> <span class="n">ReplSessionContext</span> <span class="o">=</span> <span class="n">ReplSessionContextFactory</span><span class="o">.</span><span class="n">create</span><span class="p">()</span>
         <span class="n">code</span><span class="p">,</span> <span class="n">lines</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">run_session</span><span class="p">(</span><span class="n">initial_context</span><span class="o">=</span><span class="n">context</span><span class="p">)</span>
 
-        <span class="k">return</span> <span class="p">{</span><span class="s1">&#39;returncode&#39;</span><span class="p">:</span> <span class="n">code</span><span class="p">,</span> <span class="s1">&#39;stdout&#39;</span><span class="p">:</span> <span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">),</span> <span class="s1">&#39;stderr&#39;</span><span class="p">:</span> <span class="s1">&#39;&#39;</span><span class="p">}</span></div>
+        <span class="k">return</span> <span class="p">{</span><span class="s1">'returncode'</span><span class="p">:</span> <span class="n">code</span><span class="p">,</span> <span class="s1">'stdout'</span><span class="p">:</span> <span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">),</span> <span class="s1">'stderr'</span><span class="p">:</span> <span class="s1">''</span><span class="p">}</span></div>
 
 
 <div class="viewcode-block" id="ReplCommandExecutor.run_session">
 <a class="viewcode-back" href="../../../../../scaralang.infrastructure.command.repl.executor.html#scaralang.infrastructure.command.repl.executor.ReplCommandExecutor.run_session">[docs]</a>
-    <span class="k">def</span> <span class="nf">run_session</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">run_session</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="o">*</span><span class="p">,</span>
         <span class="n">initial_context</span><span class="p">:</span> <span class="n">ReplSessionContext</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Executes the REPL read-eval-print loop with injected components.</span>
 
 <span class="sd">            :param initial_context: Initial session context.</span>
 <span class="sd">            :return: Tuple of (exit code, output lines).</span>
 <span class="sd">            :exceptions: None.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
         <span class="n">output_lines</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="n">banner</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_presenter</span><span class="o">.</span><span class="n">present_banner</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">emit</span><span class="p">(</span><span class="n">banner</span><span class="p">)</span>
@@ -186,7 +186,7 @@
         <span class="n">context</span><span class="p">:</span> <span class="n">ReplSessionContext</span> <span class="o">=</span> <span class="n">initial_context</span>
 
         <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
-            <span class="n">line</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_reader</span><span class="o">.</span><span class="n">read_line</span><span class="p">(</span><span class="n">prompt</span><span class="o">=</span><span class="s1">&#39;scaralang&gt; &#39;</span><span class="p">)</span>
+            <span class="n">line</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_reader</span><span class="o">.</span><span class="n">read_line</span><span class="p">(</span><span class="n">prompt</span><span class="o">=</span><span class="s1">'scaralang&gt; '</span><span class="p">)</span>
 
             <span class="k">if</span> <span class="n">line</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="k">break</span>
@@ -229,25 +229,25 @@
 
 <div class="viewcode-block" id="ReplCommandExecutor.emit">
 <a class="viewcode-back" href="../../../../../scaralang.infrastructure.command.repl.executor.html#scaralang.infrastructure.command.repl.executor.ReplCommandExecutor.emit">[docs]</a>
-    <span class="k">def</span> <span class="nf">emit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">emit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Emits output text to configured output writer.</span>
 
 <span class="sd">            :param text: Output text to emit.</span>
 <span class="sd">            :exceptions: None.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_writer</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">text</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="ReplCommandExecutor.get_definition">
 <a class="viewcode-back" href="../../../../../scaralang.infrastructure.command.repl.executor.html#scaralang.infrastructure.command.repl.executor.ReplCommandExecutor.get_definition">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_definition</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ICommandDefinition</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_definition</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ICommandDefinition</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Returns the command definition metadata.</span>
 
 <span class="sd">            :return: The command definition metadata.</span>
 <span class="sd">            :exceptions: None.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_definition</span></div>
 </div>
 
@@ -282,13 +282,13 @@
         <li class="right" >
           <a href="../../../../../py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../../../../../index.html">scaralang https://github.com/vroncevic/scaralang/releases documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../../../../../index.html">scaralang 1.1.2 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="../../../../index.html" >Module code</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">scaralang.infrastructure.command.repl.executor</a></li> 
       </ul>
     </div>
     <div class="footer" role="contentinfo">
-    &#169; Copyright 2026, Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;.
+    &#169; Copyright 2027, Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;.
       Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
     </div>
   </body>
